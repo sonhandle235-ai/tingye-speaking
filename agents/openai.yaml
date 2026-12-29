@@ -1,0 +1,4 @@
+interface:
+  display_name: "听页 · 英语口语陪练"
+  short_description: "用自己的课文或错题练英语对话，整理生词、纠错、每日笔记和每周复盘"
+  default_prompt: "请用 $tingye-speaking 陪我练一段英语对话，一次问一句，等我回答，结束时再帮我复盘。"
