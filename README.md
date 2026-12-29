@@ -1,59 +1,33 @@
-# 听页 · 英语口语陪练
+# 听页 · 英语口语与 Obsidian
 
-用你刚学过的课文、一道错题，或者今天发生的小事，和 AI 练一段英语。每次只接一句话，等你开口，再顺着你的回答往下聊。
+[下载口语 Skill](https://github.com/sonhandle235-ai/tingye-speaking/archive/refs/heads/main.zip)　·　[口语陪练指令](SKILL.md)　·　[记录模板](references/record-schema.md)
 
-[下载 Skill](https://github.com/sonhandle235-ai/tingye-speaking/archive/refs/heads/main.zip) · [查看陪练指令](SKILL.md) · [用听页导入资料](https://sonhandle235-ai.github.io/tingye/learn.html) · [MIT 许可](LICENSE)
+## 用 AI 练口语
 
-## 先试一句
+仓库根目录是一个名为 `speaking-obsidian` 的技能包。使用支持 `SKILL.md` 的工具时，将仓库下载并解压，把含有 [SKILL.md](SKILL.md) 的目录命名为 `speaking-obsidian`，放入该工具的技能目录。请保留 `agents/`、`references/` 和 `scripts/` 的相对位置。
 
-把下面这段话发给支持文字或语音的 AI 助手，没装 Skill 也可以试。
-
-> 你是学校义卖摊的同学，我想买一盆小植物送给妈妈，只有五块钱。请用适合小学生的英语陪我练习。每次只问一个问题，等我回答。先别给答案。要是我卡住，给我一个关键词。等我说完，再帮我改一句，换个场景让我自己再说一次。结束时写下我学会的说法和下次的起点。
-
-想把练习规则保存下来，可以按下面的方式安装。支持上传文件的聊天工具也可以直接附上 [SKILL.md](https://raw.githubusercontent.com/sonhandle235-ai/tingye-speaking/main/SKILL.md)，说明“请按附件里的陪练规则开始”。网页聊天工具能否读取附件、处理语音或写入笔记，取决于实际支持的功能。
-
-## 在 Codex 中使用
-
-将解压后的文件夹改名为 `tingye-speaking`，放进 `~/.codex/skills/`，确认里面直接包含 `SKILL.md`。如果自定义了 `CODEX_HOME`，请使用其下的 `skills` 目录。也可以使用 Git 安装。
+在 Codex 中也可用 Git 安装。
 
 ```sh
-git clone https://github.com/sonhandle235-ai/tingye-speaking.git ~/.codex/skills/tingye-speaking
+git clone https://github.com/sonhandle235-ai/tingye-speaking.git ~/.codex/skills/speaking-obsidian
 ```
 
-在 Windows PowerShell 中可把最后一个路径写成 `"$HOME\.codex\skills\tingye-speaking"`。安装后新建一次会话，若未识别则重启 Codex。语音可用时可以直接说，文字练习同样适用。
+启用技能后，可以直接这样说。
 
-| 想练什么 | 把这句话发给 Codex |
-| --- | --- |
-| 初次对话 | 用 $tingye-speaking 和我练自我介绍，我是四年级学生。 |
-| 按课文练习 | 用 $tingye-speaking 读我上传的听页备份，先练第 2 课。我演顾客，你演店员。 |
-| 跟读 | 用 $tingye-speaking 从这份字幕的 00:12 开始，先读一句，等我跟读。 |
-| 错题纠正 | 用 $tingye-speaking 看这张批改图，把第一道错题变成对话，等我回答再讲解。 |
-| 续练 | 用 $tingye-speaking 继续上次的情景，先考我一个上次没说出来的表达。 |
-| 保存练习 | 用 $tingye-speaking 把这次口语练习记进我指定的 Obsidian 库。只保留实际对话，标出下次从哪句开始。 |
-| 周末回考 | 用 $tingye-speaking 按本周笔记考我生词和句型，一题一题来，最后帮我选下周的两个重点。 |
+> 使用 $speaking-obsidian 带我练一段英语口语，结束时整理成 Obsidian 笔记。
 
-## 带上自己的资料
+默认从朋友聚会自我介绍开始。按课陪练时请提供自己的课文或录音。也可以发来题目截图或批改记录，按实际错题练习。
 
-- **没有课本也能练。** 直接说场景和角色，或打开[原创小对话](examples/market.md)，练习买植物、找零钱。
-- **已有听页资料。** 在听页的课文右上角点「··· → 导出本课」，选择生成的 `.tingye.zip`。还可以直接提供双语 TXT、Markdown、SRT、VTT、LRC、CSV 或 TSV。见[资料格式与定位](references/materials.md)。
-- **想听录音。** 请一并提供有权使用的录音。只有文字时可以练表达，无法据此判断发音。公开包不含教材、配套录音或第三方题库。
+### 把练习记录放进 Obsidian
 
-## 练完以后
+如果希望在已有 Obsidian 库中创建学习目录，先在本地仓库根目录运行下列命令，把路径替换成自己的库目录。此步骤需要 Python 3 和本地文件权限。
 
-告诉陪练“只口头总结”“保存到我的笔记库”或“只导出今天这次练习”。记录包括中文回顾、实际说过的句子、纠错、进步、生词和下次起点。周复盘的答案默认折叠。笔记库里已有的手写内容会保留。
+```powershell
+python scripts/vault.py "D:\Notes\我的英语库"
+```
 
-| 功能 | 需要什么 |
-| --- | --- |
-| 场景对话、提示、纠错 | 能读取指令的 AI 助手 |
-| 在资料中定位原句、保存 Markdown、生成 ZIP | 允许读写本机文件的环境及 Python 3.9+，无需安装第三方 Python 库 |
-| 直接更新 Obsidian | 上述本机能力，以及你选定且可写的笔记库目录 |
+脚本在指定库的 `英语口语练习/` 下创建对话记录、单词本、周复盘和缺失的索引文件，保留已有笔记。它只负责初始化目录。练习内容可按[记录模板](references/record-schema.md)整理，在没有本地写入权限的环境中可手动导入 Markdown。建议将个人笔记放在本仓库之外。
 
-[记录格式和用法](references/notes.md) · [资料读取脚本](scripts/materials.py) · [笔记脚本](scripts/notebook.py)
+## 来源与许可
 
-本地脚本不访问网络。你主动提供给 AI 的文件、语音和文字仍按所使用的 AI 服务处理。只提供练习需要的片段。ZIP、逐字稿和课堂截图可能含个人信息，请勿上传到公开仓库。笔记和个人材料应放在本项目目录之外。
-
-## 许可和测试
-
-本项目的陪练指令、代码与原创示例采用 [MIT 许可](LICENSE)。允许修改、分发和商用，保留版权与许可声明。用户另行导入的资料由其权利人决定使用范围。
-
-开发者可在项目根目录执行 `python3 -m unittest discover -s tests -v`。测试使用临时生成的课程与笔记，不需要连接真实笔记库。
+听页自行编写的部分采用 [MIT 许可](LICENSE)。`SKILL.md` 中从 “During the conversation” 起的英文指令和 [记录模板](references/record-schema.md) 沿用 [caibucaiAI 的 Obsidian Speaking Practice](https://github.com/caibucaiAI/caicai-english-buddy)。这两部分的权利归原作者，本项目的 MIT 许可不涵盖这些内容。
